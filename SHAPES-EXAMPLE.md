@@ -124,6 +124,8 @@ If you don't get a valid shape then there are some things you can try. Remember 
 
 This section shows how to add message signing as an additional layer of protection in addition to an Approov token.
 
+The v5 endpoint checks the installation message signature only. If your app also sends an account message signature, the endpoint accepts it but does not check it. Account signatures use a secret that is private to your Approov account, and the Shapes server is shared by every account. A request that carries only an account signature is rejected.
+
 1. Edit the `res/values/strings.xml` file to using the shapes `https://shapes.approov.io/v5/shapes/` endpoint. The v5 endpoint performs a message signature check in addition to the Approov token check.
 
 ![Shapes V5 Endpoint](readme-images/shapes-v5-endpoint.png)
