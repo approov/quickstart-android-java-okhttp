@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Approov Shapes Java-OkHttp</string>
+    <string name="app_name">Shapes</string>
     <string name="hello_url">https://shapes.approov.io/hello</string>
     <string name="shapes_url">https://shapes.approov.io/v1/shapes/</string>
     <string name="shapes_api_key">yXClypapWNHIifHUWmBIyPFAm</string>

@@ -27,4 +27,6 @@
     <!-- Pressed ripple on the primary and secondary buttons -->
     <color name="ripple_primary">#33FFFFFF</color>
     <color name="ripple_secondary">#1F16161A</color>
+    <!-- Background of the adaptive app icon, the same in both themes -->
+    <color name="ic_launcher_background">#16161A</color>
 </resources>
