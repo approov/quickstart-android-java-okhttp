@@ -1,4 +1,4 @@
-// Loading spinner for Approov Shapes App Demo (using GRPC)
+// Loading spinner for Approov Shapes App Demo (using OkHttp)
 //
 // MIT License
 //

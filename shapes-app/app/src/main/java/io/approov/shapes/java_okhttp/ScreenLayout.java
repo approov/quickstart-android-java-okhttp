@@ -1,4 +1,4 @@
-// Screen column layout for Approov Shapes App Demo (using GRPC)
+// Screen column layout for Approov Shapes App Demo (using OkHttp)
 //
 // MIT License
 //

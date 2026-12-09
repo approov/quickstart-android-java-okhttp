@@ -1,4 +1,4 @@
-// The screen of Approov Shapes App Demo (using GRPC)
+// The screen of Approov Shapes App Demo (using OkHttp)
 //
 // MIT License
 //

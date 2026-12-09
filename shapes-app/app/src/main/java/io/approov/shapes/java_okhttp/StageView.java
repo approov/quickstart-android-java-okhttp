@@ -1,4 +1,4 @@
-// Stage view for Approov Shapes App Demo (using GRPC)
+// Stage view for Approov Shapes App Demo (using OkHttp)
 //
 // MIT License
 //
