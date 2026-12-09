@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy button face: 36dp in its 48dp touch target -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="6dp">
+    <shape>
+        <solid android:color="@color/surface_sunken" />
+        <corners android:radius="@dimen/radius_md" />
+    </shape>
+</inset>

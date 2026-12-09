@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No response, from state-offline.svg: dashed outline and exclamation mark -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/stage_outline" />
+    <item android:drawable="@drawable/stage_mark_network" />
+</layer-list>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primary action button. The button is inset by 4dp so the 2dp focus ring sits 2dp outside it. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/ripple_primary">
+    <item android:id="@android:id/mask">
+        <inset android:inset="@dimen/focus_ring_space">
+            <shape>
+                <solid android:color="@android:color/white" />
+                <corners android:radius="@dimen/button_radius" />
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <selector>
+            <item android:state_focused="true">
+                <layer-list>
+                    <item>
+                        <shape>
+                            <stroke android:width="2dp" android:color="@color/focus" />
+                            <corners android:radius="@dimen/button_focus_radius" />
+                        </shape>
+                    </item>
+                    <item android:drawable="@drawable/button_face_primary" />
+                </layer-list>
+            </item>
+            <item android:drawable="@drawable/button_face_primary" />
+        </selector>
+    </item>
+</ripple>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Secondary action button face, inside the focus ring space -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="@dimen/focus_ring_space">
+    <shape>
+        <solid android:color="@android:color/transparent" />
+        <stroke android:width="@dimen/size_stroke" android:color="@color/line_strong" />
+        <corners android:radius="@dimen/button_radius" />
+    </shape>
+</inset>

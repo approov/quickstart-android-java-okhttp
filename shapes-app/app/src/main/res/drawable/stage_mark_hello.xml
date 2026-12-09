@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tick, from state-hello.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <path
+        android:pathData="M14,80a66,66 0,1 0,132 0a66,66 0,1 0,-132 0"
+        android:strokeColor="@color/mark_ok"
+        android:strokeWidth="8" />
+    <path
+        android:pathData="M52,82L72,102L110,62"
+        android:strokeColor="@color/mark_ok"
+        android:strokeWidth="10"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

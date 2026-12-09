@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Square, from square.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:fillColor="@color/shape_square" />
+</vector>

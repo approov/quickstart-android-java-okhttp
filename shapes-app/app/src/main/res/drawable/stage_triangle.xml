@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Triangle, from triangle.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <path
+        android:pathData="M80,18L148,136L12,136Z"
+        android:fillColor="@color/shape_triangle"
+        android:strokeColor="@color/shape_triangle"
+        android:strokeWidth="16"
+        android:strokeLineJoin="round" />
+</vector>

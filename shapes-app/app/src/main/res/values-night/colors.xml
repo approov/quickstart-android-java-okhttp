@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shapes app colour tokens, dark theme. Values come from the shared Shapes app spec. -->
+<resources>
+    <color name="canvas">#111114</color>
+    <color name="surface">#1C1C21</color>
+    <color name="surface_sunken">#26262C</color>
+    <color name="line">#2E2E35</color>
+    <color name="line_strong">#6E6E78</color>
+    <color name="ink">#F1EFE9</color>
+    <color name="ink_muted">#A3A3AD</color>
+    <color name="ink_faint">#8A8A94</color>
+    <color name="shape_circle">#FFC01F</color>
+    <color name="shape_square">#EF4136</color>
+    <color name="shape_triangle">#4D82FF</color>
+    <color name="shape_rectangle">#1DBA82</color>
+    <color name="stage_outline">#4A4A52</color>
+    <color name="mark_ok">#3CCB8F</color>
+    <color name="mark_error">#FF6B61</color>
+    <color name="mark_network">#E59A3A</color>
+    <color name="status_ok">#0B7A53</color>
+    <color name="status_error">#C42B23</color>
+    <color name="status_network">#9A5A06</color>
+    <color name="on_status">#FFFFFF</color>
+    <color name="action_primary">#F1EFE9</color>
+    <color name="on_action_primary">#111114</color>
+    <color name="focus">#6E9BFF</color>
+    <color name="ripple_primary">#26000000</color>
+    <color name="ripple_secondary">#1FF1EFE9</color>
+</resources>

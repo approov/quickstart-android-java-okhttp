@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shapes app space, radius and size tokens from the shared Shapes app spec -->
+<resources>
+    <dimen name="space_1">4dp</dimen>
+    <dimen name="space_2">8dp</dimen>
+    <dimen name="space_3">12dp</dimen>
+    <dimen name="space_4">16dp</dimen>
+    <dimen name="space_5">20dp</dimen>
+    <dimen name="space_6">24dp</dimen>
+
+    <dimen name="radius_sm">6dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+
+    <dimen name="size_tap">48dp</dimen>
+    <dimen name="size_stage">168dp</dimen>
+    <dimen name="size_stage_min">88dp</dimen>
+    <dimen name="size_stroke">1.5dp</dimen>
+
+    <!-- The screen is a centred column at most this wide, for tablets -->
+    <dimen name="column_max_width">480dp</dimen>
+
+    <!-- Buttons are fully rounded. Each button view is 4dp larger on every side than the button it draws,
+         so the 2dp focus ring can sit 2dp outside it. -->
+    <dimen name="focus_ring_space">4dp</dimen>
+    <dimen name="button_view_height">60dp</dimen> <!-- size-button 52dp plus the ring space -->
+    <dimen name="button_radius">26dp</dimen>
+    <dimen name="button_focus_radius">30dp</dimen>
+
+    <dimen name="meter_height">32dp</dimen>
+    <dimen name="meter_gap">4dp</dimen>
+    <dimen name="meter_inner_radius">4dp</dimen>
+    <dimen name="meter_line">1dp</dimen>
+    <dimen name="pill_height">22dp</dimen>
+    <dimen name="pill_padding">7dp</dimen>
+    <dimen name="spinner_size">16dp</dimen>
+</resources>
