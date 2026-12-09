@@ -21,3 +21,9 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+# Outcome.java finds the Approov service layer exceptions and reads the ARC by name
+-keepnames class io.approov.service.okhttp.Approov*Exception
+-keepclassmembers class io.approov.service.okhttp.ApproovRejectionException {
+    public java.lang.String getARC();
+    public java.lang.String getRejectionReasons();
+}
