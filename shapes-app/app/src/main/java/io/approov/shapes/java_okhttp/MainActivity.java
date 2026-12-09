@@ -41,6 +41,10 @@ import okhttp3.Response;
 
 public class MainActivity extends Activity {
     private static final String TAG = MainActivity.class.getSimpleName();
+
+    // Tells the Shapes API which quickstart sent the request
+    private static final String QUICKSTART_HEADER = "X-Approov-Quickstart";
+    private static final String QUICKSTART_ID = "quickstart-android-java-okhttp";
     private Activity activity;
     private View statusView = null;
     private ImageView statusImageView = null;
@@ -74,7 +78,10 @@ public class MainActivity extends Activity {
                 });
 
                 // make a new Request
+                String apiKey = getResources().getString(R.string.shapes_api_key);
                 Request request = new Request.Builder()
+                        .addHeader("Api-Key", apiKey)
+                        .addHeader(QUICKSTART_HEADER, QUICKSTART_ID)
                         .url(getResources().getString(R.string.hello_url)).build();
                 OkHttpClient client = new OkHttpClient();
                 client.newCall(request).enqueue(new Callback() {
@@ -142,7 +149,8 @@ public class MainActivity extends Activity {
                 // create a new request including the API key to get Shapes
                 String url = getResources().getString(R.string.shapes_url);
                 String apiKey = getResources().getString(R.string.shapes_api_key);
-                Request request = new Request.Builder().addHeader("Api-Key", apiKey).url(url).build();
+                Request request = new Request.Builder().addHeader("Api-Key", apiKey)
+                        .addHeader(QUICKSTART_HEADER, QUICKSTART_ID).url(url).build();
                 client.newCall(request).enqueue(new Callback() {
                     @Override
                     public void onFailure(Call call, IOException e) {
