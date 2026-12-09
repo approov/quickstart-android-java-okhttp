@@ -118,7 +118,7 @@ Run the app and tap `Get shape`. You should now see a shape, with the API key an
 
 This means that the app is obtaining a validly signed Approov token to present to the shapes endpoint.
 
-> **NOTE:** Running the app on an emulator will not provide valid Approov tokens. You will need to ensure it always passes on your the device (see below).
+> **NOTE:** Running the app on an emulator will not provide valid Approov tokens. You will need to ensure it always passes on your device (see below).
 
 ## WHAT IF I DON'T GET SHAPES
 
