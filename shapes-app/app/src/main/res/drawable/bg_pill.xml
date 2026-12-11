@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status pill, tinted with the status colour in code -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/status_ok" />
+    <corners android:radius="@dimen/radius_sm" />
+</shape>

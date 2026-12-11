@@ -18,195 +18,113 @@
 package io.approov.shapes.java_okhttp;
 
 import android.app.Activity;
+import android.content.pm.ActivityInfo;
 import android.os.Bundle;
-import android.util.Log;
-import android.view.View;
-import android.widget.Button;
-import android.widget.ImageView;
-import android.widget.TextView;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.io.IOException;
-
-import okhttp3.Call;
-import okhttp3.Callback;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
-import okhttp3.Response;
 
 // *** UNCOMMENT THE LINE BELOW FOR APPROOV ***
 //import io.approov.service.okhttp.ApproovService;
 
-public class MainActivity extends Activity {
-    private static final String TAG = MainActivity.class.getSimpleName();
-    private Activity activity;
-    private View statusView = null;
-    private ImageView statusImageView = null;
-    private TextView statusTextView = null;
-    private Button helloCheckButton = null;
-    private Button shapesCheckButton = null;
+public class MainActivity extends Activity implements ShapesRequest.Receiver {
+    // Tells the Shapes API which quickstart sent the request
+    private static final String QUICKSTART_HEADER = "X-Approov-Quickstart";
+    private static final String QUICKSTART_ID = "quickstart-android-java-okhttp";
+
+    private static final String STATE_OUTCOME = "outcome";
+    private static final String STATE_INSTALL_SIGNATURE = "installSignature";
+
+    // the one request in flight, kept outside the activity; while it runs, taps on both buttons are ignored
+    private final ShapesRequest requests = ShapesRequest.shared();
+    private ShapesScreen screen;
+
+    // the last result, and message_signature.install from the last shape response, for the protection meter
+    private Outcome lastOutcome;
+    private String installSignature;
 
     @Override
+    @SuppressWarnings("deprecation") // getSerializable, the only form on Android 12 and older
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // phones are portrait only; tablets turn freely
+        if (getResources().getConfiguration().smallestScreenWidthDp < 600) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        }
         setContentView(R.layout.activity_main);
-        activity = this;
+        screen = new ShapesScreen(this, this::sayHello, this::getShape);
 
-        // find controls
-        statusView = findViewById(R.id.viewStatus);
-        statusImageView = (ImageView) findViewById(R.id.imgStatus);
-        statusTextView = findViewById(R.id.txtStatus);
-        helloCheckButton = findViewById(R.id.btnConnectionCheck);
-        shapesCheckButton = findViewById(R.id.btnShapesCheck);
+        // after a rotation or a switch to dark mode, show the last result again
+        if (savedInstanceState != null) {
+            lastOutcome = (Outcome) savedInstanceState.getSerializable(STATE_OUTCOME);
+            installSignature = savedInstanceState.getString(STATE_INSTALL_SIGNATURE);
+        }
+        if (lastOutcome != null) screen.showOutcome(lastOutcome, false);
+        requests.attach(this);
+        showProtection();
+    }
 
-        // handle hello connection check
-        helloCheckButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                // hide status
-                activity.runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        statusView.setVisibility(View.INVISIBLE);
-                    }
-                });
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putSerializable(STATE_OUTCOME, lastOutcome);
+        outState.putString(STATE_INSTALL_SIGNATURE, installSignature);
+    }
 
-                // make a new Request
-                Request request = new Request.Builder()
-                        .url(getResources().getString(R.string.hello_url)).build();
-                OkHttpClient client = new OkHttpClient();
-                client.newCall(request).enqueue(new Callback() {
-                    @Override
-                    public void onFailure(Call call, IOException e) {
-                        Log.d(TAG, "Hello call failed: " + e.getMessage());
-                        final int imgId = R.drawable.confused;
-                        final String msg = "Request failed: " + e.getMessage();
-                        activity.runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                statusImageView.setImageResource(imgId);
-                                statusTextView.setText(msg);
-                                statusView.setVisibility(View.VISIBLE);
-                            }
-                        });
-                    }
+    @Override
+    protected void onDestroy() {
+        requests.detach(this);
+        super.onDestroy();
+    }
 
-                    @Override
-                    public void onResponse(Call call, Response response) throws IOException {
-                        final int imgId;
-                        final String msg = "Http status code " + response.code();
-                        if (response.isSuccessful()){
-                            Log.d(TAG,"Hello call successful");
-                            imgId = R.drawable.hello;
-                        } else {
-                            Log.d(TAG,"Hello call unsuccessful");
-                            imgId = R.drawable.confused;
-                        }
+    // handle the hello connection check
+    private void sayHello() {
+        if (requests.isBusy()) return;
+        String url = getResources().getString(R.string.hello_url);
+        String apiKey = getResources().getString(R.string.shapes_api_key);
+        Request request = new Request.Builder().addHeader("Api-Key", apiKey)
+                .addHeader(QUICKSTART_HEADER, QUICKSTART_ID).url(url).build();
+        requests.start(new OkHttpClient(), request, true);
+    }
 
-                        activity.runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                statusImageView.setImageResource(imgId);
-                                statusTextView.setText(msg);
-                                statusView.setVisibility(View.VISIBLE);
-                            }
-                        });
-                    }
-                });
-            }
-        });
+    // handle getting shapes
+    private void getShape() {
+        if (requests.isBusy()) return;
 
-        // handle getting shapes
-        shapesCheckButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                // hide status
-                activity.runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        statusView.setVisibility(View.INVISIBLE);
-                    }
-                });
+        // *** COMMENT THE LINE BELOW FOR APPROOV ***
+        OkHttpClient client = new OkHttpClient();
 
-                // *** COMMENT THE LINE BELOW FOR APPROOV ***
-                OkHttpClient client = new OkHttpClient();
+        // *** UNCOMMENT THE LINE BELOW FOR APPROOV USING SECRETS PROTECTION ***
+        //ApproovService.addSubstitutionHeader("Api-Key", null);
 
-                // *** UNCOMMENT THE LINE BELOW FOR APPROOV USING SECRETS PROTECTION ***
-                //ApproovService.addSubstitutionHeader("Api-Key", null);
+        // *** UNCOMMENT THE LINE BELOW FOR APPROOV ***
+        //OkHttpClient client = ApproovService.getOkHttpClient();
 
-                // *** UNCOMMENT THE LINE BELOW FOR APPROOV ***
-                //OkHttpClient client = ApproovService.getOkHttpClient();
+        // create a new request including the API key to get Shapes
+        String url = getResources().getString(R.string.shapes_url);
+        String apiKey = getResources().getString(R.string.shapes_api_key);
+        Request request = new Request.Builder().addHeader("Api-Key", apiKey)
+                .addHeader(QUICKSTART_HEADER, QUICKSTART_ID).url(url).build();
+        requests.start(client, request, false);
+    }
 
-                // create a new request including the API key to get Shapes
-                String url = getResources().getString(R.string.shapes_url);
-                String apiKey = getResources().getString(R.string.shapes_api_key);
-                Request request = new Request.Builder().addHeader("Api-Key", apiKey).url(url).build();
-                client.newCall(request).enqueue(new Callback() {
-                    @Override
-                    public void onFailure(Call call, IOException e) {
-                        Log.d(TAG, "Shapes call failed: " + e.getMessage());
-                        final int imgId = R.drawable.confused;
-                        final String msg = "Request failed: " + e.getMessage();
-                        activity.runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                statusImageView.setImageResource(imgId);
-                                statusTextView.setText(msg);
-                                statusView.setVisibility(View.VISIBLE);
-                            }
-                        });
-                    }
+    @Override
+    public void showLoading(boolean hello, String path) {
+        screen.showLoading(hello, path);
+    }
 
-                    @Override
-                    public void onResponse(Call call, Response response) throws IOException {
-                        int imgId = R.drawable.confused;
-                        String msg = "Http status code " + response.code();
-                        if (response.isSuccessful()) {
-                            Log.d(TAG, "Shapes call successful");
-                            JSONObject shapeJSON = null;
-                            try {
-                                shapeJSON = new JSONObject(response.body().string());
-                            } catch (JSONException e) {
-                                msg = "Invalid JSON: " + e.toString();
-                            }
-                            if (shapeJSON != null) {
-                                try {
-                                    String shape = shapeJSON.getString("shape");
-                                    if (shape != null) {
-                                        if (shape.equalsIgnoreCase("square")) {
-                                            imgId = R.drawable.square;
-                                        } else if (shape.equalsIgnoreCase("circle")) {
-                                            imgId = R.drawable.circle;
-                                        } else if (shape.equalsIgnoreCase("rectangle")) {
-                                            imgId = R.drawable.rectangle;
-                                        } else if (shape.equalsIgnoreCase("triangle")) {
-                                            imgId = R.drawable.triangle;
-                                        }
-                                    }
-                                }
-                                catch (JSONException e) {
-                                    msg = "JSONException: " + e.toString();
-                                }
-                            }
-                        } else {
-                            Log.d(TAG, "Shapes call unsuccessful");
-                        }
+    @Override
+    public void showResult(String path, Outcome outcome) {
+        lastOutcome = outcome;
+        // a shape response says whether the API checked a message signature; a rejection leaves the meter as it was
+        if (outcome.isShape) installSignature = outcome.installSignature;
+        screen.showOutcome(outcome, true);
+        showProtection();
+    }
 
-                        final int finalImgId = imgId;
-                        final String finalMsg = msg;
-                        activity.runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                statusImageView.setImageResource(finalImgId);
-                                statusTextView.setText(finalMsg);
-                                statusView.setVisibility(View.VISIBLE);
-                            }
-                        });
-                    }
-                });
-            }
-        });
+    // The protection meter follows the path of the shapes URL in strings.xml
+    private void showProtection() {
+        String path = Outcome.pathOf(getResources().getString(R.string.shapes_url));
+        screen.showProtection(path, Protection.of(path, installSignature));
     }
 }

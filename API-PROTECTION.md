@@ -44,15 +44,14 @@ This causes the public key to be included in any Approov tokens in the `ipk` cla
 If you are using the `ApproovService` networking stack, then Approov can automatically generate and add the message signature. You should use this method whenever possible. You enable this by making the following call once, after initialization:
 
 ```java
-ApproovService.setApproovInterceptorExtensions(
+ApproovService.setServiceMutator(
     new ApproovDefaultMessageSigning().setDefaultFactory(
         ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory()
     )
 );
 ```
 
-With this interceptor extension in place the Approov networking interceptor computes the request message signature and 
-adds it to the request as required when the app passes attestation.
+With this service mutator in place the Approov networking interceptor computes the request message signature and adds it to the request as required when the app passes attestation. Each successful `initialize` removes the mutator, so install it again after each `initialize`.
 
 You can see a [worked example](https://github.com/approov/quickstart-android-java-okhttp/blob/master/SHAPES-EXAMPLE.md#shapes-app-with-installation-message-signing) for the Shapes app.
 
@@ -85,15 +84,6 @@ ApproovService.setBindingHeader("Authorization");
 ```
 
 In this case it means that the value of `Authorization` holds the token value to be bound. This only needs to be called once. On subsequent requests the value of the specified header is read and its value set as the token binding value. Note that you should select a header whose value does not typically change from request to request, as each change requires a new Approov token to be fetched.
-
-### Prefetching
-If you wish to reduce the latency associated with fetching the first Approov token, then make this call immediately after initializing `ApproovService`:
-
-```Java
-ApproovService.prefetch();
-```
-
-This initiates the process of fetching an Approov token as a background task, so that a cached token is available immediately when subsequently needed, or at least the fetch time is reduced. Note that there is no point in performing a prefetch if you are using token binding.
 
 ### Prechecking
 You may wish to do an early check in your app to present a warning to the user if it is not going to be able to obtain valid Approov tokens because it fails the attestation process. Here is an example of calling the appropriate method in `ApproovService`:

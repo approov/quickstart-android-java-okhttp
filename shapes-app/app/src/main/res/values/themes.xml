@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.ApproovShapesJavaOkHttp" parent="android:Theme.Material.Light" />
+    <!-- Light theme. values-night/themes.xml has the dark one; the system setting picks. -->
+    <style name="Theme.ApproovShapesJavaOkHttp" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/canvas</item>
+        <item name="android:colorBackground">@color/canvas</item>
+        <item name="android:colorAccent">@color/focus</item>
+        <item name="android:statusBarColor">@color/canvas</item>
+        <item name="android:navigationBarColor">@color/canvas</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
 </resources>

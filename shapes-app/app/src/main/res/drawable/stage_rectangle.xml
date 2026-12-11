@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rectangle, from rectangle.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <path
+        android:pathData="M22,38H138A18,18 0,0 1,156 56V104A18,18 0,0 1,138 122H22A18,18 0,0 1,4 104V56A18,18 0,0 1,22 38Z"
+        android:fillColor="@color/shape_rectangle" />
+</vector>

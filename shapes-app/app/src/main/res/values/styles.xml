@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shapes app type styles from the shared Shapes app spec. The system font has no semibold on older
+     Android versions, so weight 600 uses sans-serif-medium. Text sizes are in sp so they follow the
+     user's text size setting. -->
+<resources>
+    <style name="Text" />
+
+    <style name="Text.Title">
+        <item name="android:textSize">28sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">-0.014</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="Text.Subtitle">
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineSpacingExtra">2sp</item>
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <style name="Text.CardTitle">
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:lineSpacingExtra">2sp</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="Text.Body">
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineSpacingExtra">3sp</item>
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <style name="Text.Caption">
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineSpacingExtra">3sp</item>
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <style name="Text.Caption.Strong">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="Text.Button">
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="Text.Code">
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:lineSpacingExtra">3sp</item>
+        <item name="android:textColor">@color/ink_faint</item>
+    </style>
+
+    <style name="Text.Path">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">@color/ink_faint</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="Text.Pill">
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/on_status</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="Text.Segment">
+        <item name="android:textSize">13sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+</resources>

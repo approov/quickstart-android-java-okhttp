@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shapes app colour tokens, light theme. Values come from the shared Shapes app spec. -->
+<resources>
+    <color name="canvas">#FAF9F6</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_sunken">#ECEBE5</color>
+    <color name="line">#E4E1D8</color>
+    <color name="line_strong">#8C887E</color>
+    <color name="ink">#16161A</color>
+    <color name="ink_muted">#55555F</color>
+    <color name="ink_faint">#6B6B74</color>
+    <color name="shape_circle">#FFC01F</color>
+    <color name="shape_square">#EF4136</color>
+    <color name="shape_triangle">#2F6BFF</color>
+    <color name="shape_rectangle">#12A873</color>
+    <color name="stage_outline">#B9B5AA</color>
+    <color name="mark_ok">#0B7A53</color>
+    <color name="mark_error">#C42B23</color>
+    <color name="mark_network">#9A5A06</color>
+    <color name="status_ok">#0B7A53</color>
+    <color name="status_error">#C42B23</color>
+    <color name="status_network">#9A5A06</color>
+    <color name="on_status">#FFFFFF</color>
+    <color name="action_primary">#16161A</color>
+    <color name="on_action_primary">#FAF9F6</color>
+    <color name="focus">#2F6BFF</color>
+    <!-- Pressed ripple on the primary and secondary buttons -->
+    <color name="ripple_primary">#33FFFFFF</color>
+    <color name="ripple_secondary">#1F16161A</color>
+    <!-- Background of the adaptive app icon, the same in both themes -->
+    <color name="ic_launcher_background">#16161A</color>
+</resources>

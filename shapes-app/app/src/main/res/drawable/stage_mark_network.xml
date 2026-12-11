@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exclamation mark, from state-offline.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <path
+        android:pathData="M80,50L80,92"
+        android:strokeColor="@color/mark_network"
+        android:strokeWidth="10"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M74,112a6,6 0,1 0,12 0a6,6 0,1 0,-12 0"
+        android:fillColor="@color/mark_network" />
+</vector>

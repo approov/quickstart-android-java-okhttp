@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cross, from state-rejected.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <path
+        android:pathData="M58,58L102,102M102,58L58,102"
+        android:strokeColor="@color/mark_error"
+        android:strokeWidth="10"
+        android:strokeLineCap="round" />
+</vector>

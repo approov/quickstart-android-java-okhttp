@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dashed outline, from state-idle.svg. VectorDrawable has no dash pattern, so each dash is a trimmed copy of the path (dash 12, gap 10). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.00000"
+        android:trimPathEnd="0.02387" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.04376"
+        android:trimPathEnd="0.06762" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.08751"
+        android:trimPathEnd="0.11138" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.13127"
+        android:trimPathEnd="0.15513" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.17502"
+        android:trimPathEnd="0.19889" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.21878"
+        android:trimPathEnd="0.24264" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.26253"
+        android:trimPathEnd="0.28640" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.30629"
+        android:trimPathEnd="0.33015" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.35004"
+        android:trimPathEnd="0.37391" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.39380"
+        android:trimPathEnd="0.41766" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.43755"
+        android:trimPathEnd="0.46142" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.48131"
+        android:trimPathEnd="0.50517" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.52506"
+        android:trimPathEnd="0.54893" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.56882"
+        android:trimPathEnd="0.59269" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.61257"
+        android:trimPathEnd="0.63644" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.65633"
+        android:trimPathEnd="0.68020" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.70008"
+        android:trimPathEnd="0.72395" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.74384"
+        android:trimPathEnd="0.76771" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.78760"
+        android:trimPathEnd="0.81146" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.83135"
+        android:trimPathEnd="0.85522" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.87511"
+        android:trimPathEnd="0.89897" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.91886"
+        android:trimPathEnd="0.94273" />
+    <path
+        android:pathData="M36,12H124A24,24 0,0 1,148 36V124A24,24 0,0 1,124 148H36A24,24 0,0 1,12 124V36A24,24 0,0 1,36 12Z"
+        android:strokeColor="@color/stage_outline"
+        android:strokeWidth="4"
+        android:trimPathStart="0.96262"
+        android:trimPathEnd="0.98648" />
+</vector>

@@ -28,18 +28,17 @@ An alternative initialization function allows to provide further options in the 
 void initialize(Context context, String config, String comment)
 ```
 
-## SetApproovInterceptorExtensions
-
-Sets the interceptor extensions callback handler. This facility supports message signing that is independent from the rest of the attestation flow. The default ApproovService layer issues no callbacks. Provide a non-null handler to add functionality to the attestation flow. The configuration used to control installation message signing is passed in the `callbacks` parameter. The behavior of the provided configuration must remain constant while in use by the ApproovService. Passing `null` to this method will disable message signing.
+## SetServiceMutator
+Sets the service mutator, the object that makes the decisions of the `ApproovService` interceptor, such as whether a failed token fetch fails the request. Passing `null` puts back the default mutator, and so does each successful `initialize`.
 
 ```java
-void setApproovInterceptorExtensions(ApproovInterceptorExtensions callbacks)
+void setServiceMutator(ApproovServiceMutator mutator)
 ```
 
-Provide an ApproovDefaultMessageSigning object instantiated as shown below to enable installation message signing:
+Installation message signing is a service mutator. Install it after `initialize` as shown below:
 
 ```java
-    ApproovService.setApproovInterceptorExtensions(
+    ApproovService.setServiceMutator(
         new ApproovDefaultMessageSigning().setDefaultFactory(
             ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory()));
 ```
@@ -48,7 +47,7 @@ This default setup provides a basic signature mechanism that is not specific to 
 
 The default signature parameter factory returned by `ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory` can be customized by calling further methods. Please refer to the code for the `SignatureParametersFactory` class in the [approov-service-okhttp](https://github.com/approov/approov-service-okhttp) repository's [`ApproovDefaultMessageSigning.java`](https://github.com/approov/approov-service-okhttp/blob/main/approov-service/src/main/java/io/approov/service/okhttp/ApproovDefaultMessageSigning.java) source file for information on the available options. Alternatively, you can extend the `SignatureParametersFactory` class and provide an object of the derived class as the argument to `ApproovDefaultMessageSigning().setDefaultFactory`.
 
-Additionally, you can provide a custom implementation of the [`ApproovInterceptorExtensions`](https://github.com/approov/approov-service-okhttp/blob/main/approov-service/src/main/java/io/approov/service/okhttp/ApproovInterceptorExtensions.java) interface to have full control of the message signing. Please see the implementation of the class `ApproovDefaultMessageSigning` in [`ApproovDefaultMessageSigning.java`](https://github.com/approov/approov-service-okhttp/blob/main/approov-service/src/main/java/io/approov/service/okhttp/ApproovDefaultMessageSigning.java) for an example.
+To make other decisions, or to combine them with message signing, implement [`ApproovServiceMutator`](https://github.com/approov/approov-service-okhttp/blob/main/approov-service/src/main/java/io/approov/service/okhttp/ApproovServiceMutator.java). See the service layer's [service mutators](https://github.com/approov/approov-service-okhttp/blob/main/ADVANCED.md#service-mutators) documentation.
 
 ## GetOkHttpClient
 Gets the default `OkHttpClient` that enables the Approov service. This adds the Approov token in a header to requests, performs and header or query parameter substitutions and also pins the connections. The `OkHttpClient` is constructed lazily on demand but is cached if there are no changes.
@@ -78,15 +77,6 @@ Additionally, it is also possible to set a custom named builder to allow multipl
 ```Java
 void setOkHttpClientBuilder(String builderName, OkHttpClient.Builder builder)
 ```
-
-## SetProceedOnNetworkFail
-If the provided `proceed` value is `true` then this indicates that the network interceptor should proceed anyway if it is not possible to obtain an Approov token due to a networking failure. If this is called then the backend API can receive calls without the expected Approov token header being added, or without header/query parameter substitutions being made. This should only ever be used if there is some particular reason, perhaps due to local network conditions, that you believe that traffic to the Approov cloud service will be particularly problematic.
-
-```Java
-void setProceedOnNetworkFail(boolean proceed)
-```
-
-Note that this should be used with *CAUTION* because it may allow a connection to be established before any dynamic pins have been received via Approov, thus potentially opening the channel to a MitM.
 
 ## SetDevKey
 [Sets a development key](https://approov.io/docs/latest/approov-usage-documentation/#using-a-development-key) in order to force an app to be passed. This can be used if the app has to be resigned in a test environment and would thus fail attestation otherwise.
@@ -151,13 +141,6 @@ Removes an exclusion URL regular expression (`urlRegex`) previously added using 
 
 ```Java
 void removeExclusionURLRegex(String urlRegex)
-```
-
-## Prefetch
-Performs a fetch to lower the effective latency of a subsequent token fetch or secure string fetch by starting the operation earlier so the subsequent fetch may be able to use cached data. This initiates the prefetch in a background thread.
-
-```Java
-void prefetch()
 ```
 
 ## Precheck

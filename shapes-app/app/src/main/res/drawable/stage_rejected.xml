@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rejected request, from state-rejected.svg: dashed outline and cross -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/stage_outline" />
+    <item android:drawable="@drawable/stage_mark_error" />
+</layer-list>

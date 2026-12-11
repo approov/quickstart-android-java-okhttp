@@ -34,7 +34,7 @@ public class ShapesApp extends Application {
         //ApproovService.initialize(getApplicationContext(), "<enter-your-config-string-here>");
 
         // *** UNCOMMENT THE LINES BELOW FOR APPROOV WITH INSTALLATION MESSAGE SIGNING ***
-        //ApproovService.setApproovInterceptorExtensions(
+        //ApproovService.setServiceMutator(
         //        new ApproovDefaultMessageSigning()
         //                .setDefaultFactory(ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory())
         //);

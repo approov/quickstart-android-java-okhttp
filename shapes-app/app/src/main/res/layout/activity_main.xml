@@ -1,58 +1,346 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout
+<!-- The one Shapes screen: header, protection meter, stage, result card and action bar.
+     ScreenLayout gives the stage the free space and lets the card scroll when it is tall. -->
+<io.approov.shapes.java_okhttp.ScreenLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
-    android:orientation="vertical" >
+    android:id="@+id/screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
+    <!-- Header and protection meter -->
     <LinearLayout
-        android:id="@+id/viewStatus"
-        android:layout_width="fill_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:orientation="vertical">
-
-        <ImageView
-            android:id="@+id/imgStatus"
-            android:layout_width="250dp"
-            android:layout_height="250dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="25dp"
-            android:src="@drawable/approov"/>
-
-        <TextView
-            android:id="@+id/txtStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/app_title"
-            android:textAlignment="center"
-            android:textSize="25dp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/controls"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true">
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_5"
+        android:paddingTop="@dimen/space_5"
+        android:paddingEnd="@dimen/space_5">
 
-        <Button
-            android:id="@+id/btnConnectionCheck"
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/title"
+            style="@style/Text.Title"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/check_network_label"
-            android:textAllCaps="false"
-            android:textSize="20dp" />
+            android:accessibilityHeading="true"
+            android:text="@string/title" />
 
-        <Button
-            android:id="@+id/btnShapesCheck"
-            android:layout_width="0dp"
+        <TextView
+            style="@style/Text.Subtitle"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/check_shapes_label"
-            android:textAllCaps="false"
-            android:textSize="20dp" />
+            android:layout_marginTop="@dimen/space_1"
+            android:text="@string/subtitle" />
+
+        <LinearLayout
+            android:id="@+id/protection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:focusable="true"
+            android:importantForAccessibility="yes"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="noHideDescendants"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Text.Caption.Strong"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/protection_label" />
+
+                <TextView
+                    android:id="@+id/protectionPath"
+                    style="@style/Text.Path"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_2" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/protectionTrack"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/meter_height"
+                android:layout_marginTop="@dimen/space_2"
+                android:importantForAccessibility="noHideDescendants"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:id="@+id/segmentApiKey"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp">
+
+                    <TextView
+                        style="@style/Text.Segment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:drawablePadding="5dp"
+                        android:gravity="center_vertical"
+                        android:text="@string/segment_api_key" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/segmentApproov"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/meter_gap"
+                    android:layout_weight="1"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp">
+
+                    <TextView
+                        style="@style/Text.Segment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:drawablePadding="5dp"
+                        android:gravity="center_vertical"
+                        android:text="@string/segment_approov" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/segmentSignature"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/meter_gap"
+                    android:layout_weight="1"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp">
+
+                    <TextView
+                        style="@style/Text.Segment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:drawablePadding="5dp"
+                        android:gravity="center_vertical"
+                        android:text="@string/segment_signature" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/protectionNote"
+                style="@style/Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
     </LinearLayout>
-</LinearLayout>
+
+    <!-- Stage: the shape or a state graphic, centred in the free space -->
+    <io.approov.shapes.java_okhttp.StageView
+        android:id="@+id/stage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingStart="@dimen/space_5"
+        android:paddingTop="@dimen/space_6"
+        android:paddingEnd="@dimen/space_5"
+        android:paddingBottom="@dimen/space_4">
+
+        <ImageView
+            android:id="@+id/stageGraphic"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:scaleType="fitCenter"
+            android:src="@drawable/stage_outline" />
+
+        <TextView
+            android:id="@+id/stageCaption"
+            style="@style/Text.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:text="@string/idle_caption" />
+    </io.approov.shapes.java_okhttp.StageView>
+
+    <!-- Result card: hidden until the first response, scrolls when it is tall -->
+    <ScrollView
+        android:id="@+id/cardScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/space_5"
+        android:paddingEnd="@dimen/space_5"
+        android:scrollbarStyle="outsideOverlay"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="@dimen/space_4">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/pill"
+                    style="@style/Text.Pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill"
+                    android:minHeight="@dimen/pill_height"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/pill_padding"
+                    android:paddingEnd="@dimen/pill_padding" />
+
+                <TextView
+                    android:id="@+id/code"
+                    style="@style/Text.Code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_2" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/cardTitle"
+                style="@style/Text.CardTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2" />
+
+            <TextView
+                android:id="@+id/cardBody"
+                style="@style/Text.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2" />
+
+            <LinearLayout
+                android:id="@+id/hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_3"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/line" />
+
+                <TextView
+                    style="@style/Text.Caption.Strong"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_3"
+                    android:text="@string/hint_label" />
+
+                <TextView
+                    android:id="@+id/hintText"
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_1" />
+            </LinearLayout>
+
+            <!-- The copy button is a 48dp touch target around a 36dp face, so the row starts 6dp higher -->
+            <LinearLayout
+                android:id="@+id/foot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="-6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/requestId"
+                    style="@style/Text.Code"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+
+                <ImageButton
+                    android:id="@+id/copy"
+                    android:layout_width="@dimen/size_tap"
+                    android:layout_height="@dimen/size_tap"
+                    android:layout_marginEnd="-6dp"
+                    android:background="@drawable/bg_copy"
+                    android:contentDescription="@string/copy_request_id"
+                    android:src="@drawable/ic_copy" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Action bar, pinned to the bottom. Each button view has 4dp around the button for its focus ring,
+         so the padding and the gap are 4dp less than the 20dp gutter and the 12dp gap they show. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:id="@+id/helloButton"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_view_height"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_secondary"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <io.approov.shapes.java_okhttp.SpinnerView
+                android:id="@+id/helloSpinner"
+                android:layout_width="@dimen/spinner_size"
+                android:layout_height="@dimen/spinner_size"
+                android:layout_marginEnd="@dimen/space_2"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/Text.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/say_hello"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/shapeButton"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_view_height"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_primary"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <io.approov.shapes.java_okhttp.SpinnerView
+                android:id="@+id/shapeSpinner"
+                android:layout_width="@dimen/spinner_size"
+                android:layout_height="@dimen/spinner_size"
+                android:layout_marginEnd="@dimen/space_2"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/Text.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/get_shape"
+                android:textColor="@color/on_action_primary" />
+        </LinearLayout>
+    </LinearLayout>
+</io.approov.shapes.java_okhttp.ScreenLayout>
