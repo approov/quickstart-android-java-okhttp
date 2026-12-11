@@ -24,7 +24,7 @@ import android.os.Bundle;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 
-// *** UNCOMMENT THE LINE BELOW FOR APPROOV ***
+// *** STEP 6: UNCOMMENT THE LINE BELOW TO SEND REQUESTS THROUGH APPROOV ***
 //import io.approov.service.okhttp.ApproovService;
 
 public class MainActivity extends Activity implements ShapesRequest.Receiver {
@@ -91,13 +91,10 @@ public class MainActivity extends Activity implements ShapesRequest.Receiver {
     private void getShape() {
         if (requests.isBusy()) return;
 
-        // *** COMMENT THE LINE BELOW FOR APPROOV ***
+        // *** STEP 6: COMMENT OUT THE LINE BELOW ***
         OkHttpClient client = new OkHttpClient();
 
-        // *** UNCOMMENT THE LINE BELOW FOR APPROOV USING SECRETS PROTECTION ***
-        //ApproovService.addSubstitutionHeader("Api-Key", null);
-
-        // *** UNCOMMENT THE LINE BELOW FOR APPROOV ***
+        // *** STEP 6: UNCOMMENT THE LINE BELOW TO SEND REQUESTS THROUGH APPROOV ***
         //OkHttpClient client = ApproovService.getOkHttpClient();
 
         // create a new request including the API key to get Shapes
