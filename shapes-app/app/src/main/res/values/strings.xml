@@ -1,7 +1,9 @@
 <resources>
     <string name="app_name">Shapes</string>
     <string name="hello_url">https://shapes.approov.io/hello</string>
+    <!-- STEP 7: change v1 to v3. STEP 8: change v3 to v5. STEP 9: change back to v1. -->
     <string name="shapes_url">https://shapes.approov.io/v1/shapes/</string>
+    <!-- STEP 9: replace the API key with shapes_api_key_placeholder -->
     <string name="shapes_api_key">yXClypapWNHIifHUWmBIyPFAm</string>
 
     <!-- Screen copy from the shared Shapes app spec -->

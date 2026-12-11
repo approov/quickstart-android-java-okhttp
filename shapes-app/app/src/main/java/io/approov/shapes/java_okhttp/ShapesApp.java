@@ -19,10 +19,10 @@ package io.approov.shapes.java_okhttp;
 
 import android.app.Application;
 
-// *** UNCOMMENT THE LINE BELOW FOR APPROOV ***
+// *** STEP 5: UNCOMMENT THE LINE BELOW TO ADD APPROOV ***
 //import io.approov.service.okhttp.ApproovService;
 
-// *** UNCOMMENT THE LINE BELOW FOR APPROOV WITH INSTALLATION MESSAGE SIGNING ***
+// *** STEP 8: UNCOMMENT THE LINE BELOW TO SIGN EACH REQUEST ***
 //import io.approov.service.okhttp.ApproovDefaultMessageSigning;
 
 public class ShapesApp extends Application {
@@ -30,10 +30,10 @@ public class ShapesApp extends Application {
     public void onCreate() {
         super.onCreate();
 
-        // *** UNCOMMENT THE LINE BELOW FOR APPROOV ***
+        // *** STEP 5: UNCOMMENT THE LINE BELOW AND ADD YOUR CONFIG STRING ***
         //ApproovService.initialize(getApplicationContext(), "<enter-your-config-string-here>");
 
-        // *** UNCOMMENT THE LINES BELOW FOR APPROOV WITH INSTALLATION MESSAGE SIGNING ***
+        // *** STEP 8: UNCOMMENT THE LINES BELOW TO SIGN EACH REQUEST ***
         //ApproovService.setServiceMutator(
         //        new ApproovDefaultMessageSigning()
         //                .setDefaultFactory(ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory())
