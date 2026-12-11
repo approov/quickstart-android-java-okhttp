@@ -94,9 +94,6 @@ public class MainActivity extends Activity implements ShapesRequest.Receiver {
         // *** STEP 6: COMMENT OUT THE LINE BELOW ***
         OkHttpClient client = new OkHttpClient();
 
-        // *** STEP 9: UNCOMMENT THE LINE BELOW TO PROTECT THE API KEY ***
-        //ApproovService.addSubstitutionHeader("Api-Key", null);
-
         // *** STEP 6: UNCOMMENT THE LINE BELOW TO SEND REQUESTS THROUGH APPROOV ***
         //OkHttpClient client = ApproovService.getOkHttpClient();
 
