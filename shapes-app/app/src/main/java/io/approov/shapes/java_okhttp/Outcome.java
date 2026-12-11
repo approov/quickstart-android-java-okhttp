@@ -52,7 +52,7 @@ public final class Outcome implements Serializable {
     static final String HINT_NO_RESPONSE = "Check that the device is online and the URL is https://shapes.approov.io. A proxy can also cause this.";
     static final String HINT_APPROOV_NETWORK = "Check that the device is online, then try again.";
     static final String HINT_PINNING = "A proxy such as Charles or mitmproxy is intercepting the traffic, or the API's certificate changed. Turn the proxy off and try again.";
-    static final String HINT_SETUP = "Check the Approov setup steps in this quickstart's README: the config string, and that the SDK starts before the first request.";
+    static final String HINT_SETUP = "Check step 5 of the tutorial: the config string, and that Approov is initialized before the first request.";
 
     public final Graphic graphic;
     public final String pill;
